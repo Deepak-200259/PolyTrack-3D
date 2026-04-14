@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PolyTrack 3D</title>
+    <link rel="stylesheet" href="./src/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bungee&display=swap"
+    />
+  </head>
+
+  <body>
+    <div id="loadingScreen" class="loading-screen">
+      <div class="loading-panel">
+        <span class="loading-label">POLYTRACK</span>
+        <div class="loading-content">
+          <div class="loading-spinner"></div>
+          <p id="loading-text">Loading...</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="start-screen" class="overlay">
+      <button id="start-game">Start Game</button>
+    </div>
+
+    <div class="bottom-bar" id="bottom-bar">
+      <div
+        class="mobile-controls mobile-controls--left"
+        id="mobile-controls-left"
+      >
+        <div class="joystick-zone" id="joystick-zone"></div>
+      </div>
+      <div id="dashboard">
+        <div id="revmeter">
+          <div
+            class="gauge"
+            style="
+              --rpm: 750;
+              --limiter: 6700;
+              --gauge-value: var(--rpm) / 1000;
+            "
+          >
+            <div class="digit">
+              <span class="line"></span>
+              <span class="line"></span>
+              <span class="line"></span>
+              <span class="line"></span>
+              <span class="separating line"></span>
+              <span class="line"></span>
+              <span class="line"></span>
+              <span class="line"></span>
+              <span class="line"></span>
+
+              <div class="label">0</div>
+            </div>
+            <div class="digit">
+              <span class="line"></span>
+              <span class="line"></span>
+              <span class="line"></span>
+              <span class="line"></span>
+              <span class="separating line"></span>
+              <span class="line"></span>
+              <span class="line"></span>
+              <span class="line"></span>
+              <span class="line"></span>
+
+              <div class="label">1</div>
+            </div>
+            <div class="digit">
+              <span class="line"></span>
+              <span class="line"></span>
+              <span class="line"></span>
+              <span class="line"></span>
+              <span class="separating line"></span>
+              <span class="line"></span>
+              <span class="line"></span>
+              <span class="line"></span>
+              <span class="line"></span>
+
+              <div class="label">2</div>
+            </div>
+            <div class="digit">
+              <span class="line"></span>
+              <span class="line"></span>
+              <span class="line"></span>
+              <span class="line"></span>
+              <span class="separating line"></span>
+              <span class="line"></span>
+              <span class="line"></span>
+              <span class="line"></span>
+              <span class="line"></span>
+
+              <div class="label">3</div>
+            </div>
+            <div class="digit">
+              <span class="line"></span>
+              <span class="line"></span>
+              <span class="line"></span>
+              <span class="line"></span>
+              <span class="separating line"></span>
+              <span class="line"></span>
+              <span class="line"></span>
+              <span class="line"></span>
+              <span class="line"></span>
+
+              <div class="label">4</div>
+            </div>
+            <div class="digit">
+              <span class="line"></span>
+              <span class="line"></span>
+              <span class="line"></span>
+              <span class="line"></span>
+              <span class="separating line"></span>
+              <span class="line"></span>
+              <span class="line"></span>
+              <span class="line"></span>
+              <span class="line"></span>
+
+              <div class="label">5</div>
+            </div>
+            <div class="digit">
+              <span class="line"></span>
+              <span class="line"></span>
+              <span class="line"></span>
+              <span class="line"></span>
+              <span class="separating line"></span>
+              <span class="line"></span>
+              <span class="highlighted line"></span>
+              <span class="highlighted line"></span>
+              <span class="highlighted line"></span>
+
+              <div class="label">6</div>
+            </div>
+            <div class="digit">
+              <span class="highlighted line"></span>
+              <span class="highlighted line"></span>
+              <span class="highlighted line"></span>
+              <span class="highlighted line"></span>
+              <span class="separating line"></span>
+              <span class="highlighted line"></span>
+              <span class="highlighted line"></span>
+              <span class="highlighted line"></span>
+              <span class="highlighted line"></span>
+
+              <div class="label">7</div>
+            </div>
+            <div class="digit">
+              <div class="label">8</div>
+            </div>
+
+            <div class="limiter"></div>
+
+            <div class="pointer">
+              <div class="hand"></div>
+            </div>
+
+            <div class="gear"></div>
+          </div>
+        </div>
+
+        <div id="speedmeter">
+          <div
+            class="gauge"
+            style="
+              --kmh: 0;
+              --start-angle: 0deg;
+              --digits-angle: 30deg;
+              --lines-count: 6;
+              --digits-count: 10;
+              --gauge-value: var(--kmh) / 30;
+            "
+          >
+            <div class="digit">
+              <span class="line"></span>
+              <span class="separating line"></span>
+              <span class="line"></span>
+              <span class="separating line"></span>
+              <span class="line"></span>
+
+              <div class="label">0</div>
+            </div>
+
+            <div class="digit">
+              <span class="line"></span>
+              <span class="separating line"></span>
+              <span class="line"></span>
+              <span class="highlighted separating line"></span>
+              <span class="line"></span>
+
+              <div class="label">30</div>
+            </div>
+
+            <div class="digit">
+              <span class="line"></span>
+              <span class="separating line"></span>
+              <span class="line"></span>
+              <span class="separating line"></span>
+              <span class="line"></span>
+
+              <div class="label">60</div>
+            </div>
+
+            <div class="highlighted digit">
+              <span class="line"></span>
+              <span class="separating line"></span>
+              <span class="line"></span>
+              <span class="separating line"></span>
+              <span class="line"></span>
+
+              <div class="label">90</div>
+            </div>
+
+            <div class="digit">
+              <span class="line"></span>
+              <span class="highlighted separating line"></span>
+              <span class="line"></span>
+              <span class="separating line"></span>
+              <span class="line"></span>
+
+              <div class="label">120</div>
+            </div>
+
+            <div class="digit">
+              <span class="line"></span>
+              <span class="separating line"></span>
+              <span class="line"></span>
+              <span class="separating line"></span>
+              <span class="line"></span>
+
+              <div class="label">150</div>
+            </div>
+
+            <div class="digit">
+              <span class="line"></span>
+              <span class="separating line"></span>
+              <span class="line"></span>
+              <span class="separating line"></span>
+              <span class="line"></span>
+
+              <div class="label">180</div>
+            </div>
+
+            <div class="digit">
+              <span class="line"></span>
+              <span class="separating line"></span>
+              <span class="line"></span>
+              <span class="separating line"></span>
+              <span class="line"></span>
+
+              <div class="label">210</div>
+            </div>
+
+            <div class="digit">
+              <span class="line"></span>
+              <span class="separating line"></span>
+              <span class="line"></span>
+              <span class="separating line"></span>
+              <span class="line"></span>
+
+              <div class="label">240</div>
+            </div>
+
+            <div class="digit">
+              <div class="label">270</div>
+            </div>
+
+            <div class="pointer">
+              <div class="hand"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div
+        class="mobile-controls mobile-controls--right"
+        id="mobile-controls-right"
+      >
+        <button
+          type="button"
+          class="mobile-btn mobile-btn--gas"
+          id="btn-gas"
+          aria-label="Gas"
+        >
+          GAS
+        </button>
+        <button
+          type="button"
+          class="mobile-btn mobile-btn--brake"
+          id="btn-brake"
+          aria-label="Brake"
+        >
+          BRAKE
+        </button>
+      </div>
+    </div>
+    <canvas id="webgl"></canvas>
+    <div id="finish-overlay" class="overlay hidden">
+      <div class="finish-panel">
+        <p class="finish-title">Finished!</p>
+        <button id="race-again" class="race-again-btn">Race again</button>
+      </div>
+    </div>
+    <div id="scoreDisplay" class="score-display">
+      <span class="score-label">TIME</span>
+      <span class="score-value" id="currentScore">00:00</span>
+    </div>
+    <div id="levelDisplay" class="score-display score-display--right">
+      <span class="score-label">LEVEL</span>
+      <span class="score-value" id="currentLevel">1</span>
+    </div>
+    <script src="https://unpkg.com/nipplejs@0.10.2/dist/nipplejs.js"></script>
+    <script type="module" src="./src/script.js"></script>
+  </body>
+</html>
